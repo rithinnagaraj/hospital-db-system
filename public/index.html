@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Database Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Hospital Database Management System</h1>
+            <p class="subtitle">Manage Departments, Doctors, Patients, Appointments, Prescriptions, and Dependents</p>
+        </header>
+
+        <!-- Statistics Dashboard -->
+        <div class="stats-container" id="statsContainer">
+            <div class="stat-card">
+                <h3>Departments</h3>
+                <p class="stat-number" id="statDepartments">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Doctors</h3>
+                <p class="stat-number" id="statDoctors">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Patients</h3>
+                <p class="stat-number" id="statPatients">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Appointments</h3>
+                <p class="stat-number" id="statAppointments">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Prescriptions</h3>
+                <p class="stat-number" id="statPrescriptions">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Dependents</h3>
+                <p class="stat-number" id="statDependents">0</p>
+            </div>
+            <div class="stat-card stat-card-highlight">
+                <h3>💰 Total Revenue</h3>
+                <p class="stat-number" id="statRevenue">$0.00</p>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab('departments')">Departments</button>
+            <button class="tab-button" onclick="openTab('doctors')">Doctors</button>
+            <button class="tab-button" onclick="openTab('patients')">Patients</button>
+            <button class="tab-button" onclick="openTab('dependents')">Dependents</button>
+            <button class="tab-button" onclick="openTab('appointments')">Appointments</button>
+            <button class="tab-button" onclick="openTab('prescriptions')">Prescriptions</button>
+            <button class="tab-button" onclick="openTab('advanced')">Advanced Features</button>
+        </div>
+
+        <!-- Departments Tab -->
+        <div id="departments" class="tab-content active">
+            <h2>Department Management</h2>
+            <form id="departmentForm" class="form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="DEPT_NAME">Department Name *</label>
+                        <input type="text" id="DEPT_NAME" required placeholder="e.g., Cardiology">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Add Department</button>
+            </form>
+            
+            <h3>Existing Departments</h3>
+            <div class="table-container">
+                <table id="departmentTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Department Name</th>
+                            <th>Created At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Doctors Tab -->
+        <div id="doctors" class="tab-content">
+            <h2>Doctor Management</h2>
+            <form id="doctorForm" class="form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="doctor_name">Doctor Name *</label>
+                        <input type="text" id="doctor_name" required placeholder="e.g., Dr. John Smith">
+                    </div>
+                    <div class="form-group">
+                        <label for="specialization">Specialization *</label>
+                        <input type="text" id="specialization" required placeholder="e.g., Cardiologist">
+                    </div>
+                    <div class="form-group">
+                        <label for="doctor_dept_id">Department *</label>
+                        <select id="doctor_dept_id" required>
+                            <option value="">Select Department</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Add Doctor</button>
+            </form>
+            
+            <h3>Existing Doctors</h3>
+            <div class="table-container">
+                <table id="doctorTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Specialization</th>
+                            <th>Department</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Patients Tab -->
+        <div id="patients" class="tab-content">
+            <h2>Patient Management</h2>
+            <form id="patientForm" class="form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="patient_name">Patient Name *</label>
+                        <input type="text" id="patient_name" required placeholder="e.g., John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input type="number" id="age" required min="0" max="150" placeholder="e.g., 35">
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender *</label>
+                        <select id="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact">Contact *</label>
+                        <input type="text" id="contact" required placeholder="e.g., 555-0123">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Add Patient</button>
+            </form>
+            
+            <h3>Existing Patients</h3>
+            <div class="table-container">
+                <table id="patientTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Contact</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Dependents Tab -->
+        <div id="dependents" class="tab-content">
+            <h2>Dependent Management</h2>
+            <p class="info-text">⚠️ Dependents are weak entities - they must be associated with a patient</p>
+            <form id="dependentForm" class="form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dependent_name">Dependent Name *</label>
+                        <input type="text" id="dependent_name" required placeholder="e.g., Emma Smith">
+                    </div>
+                    <div class="form-group">
+                        <label for="dependent_patient_id">Patient *</label>
+                        <select id="dependent_patient_id" required>
+                            <option value="">Select Patient</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="relationship">Relationship *</label>
+                        <select id="relationship" required>
+                            <option value="">Select Relationship</option>
+                            <option value="Spouse">Spouse</option>
+                            <option value="Child">Child</option>
+                            <option value="Son">Son</option>
+                            <option value="Daughter">Daughter</option>
+                            <option value="Parent">Parent</option>
+                            <option value="Sibling">Sibling</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="dependent_age">Age *</label>
+                        <input type="number" id="dependent_age" required min="0" max="150" placeholder="e.g., 12">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Add Dependent</button>
+            </form>
+            
+            <h3>Existing Dependents</h3>
+            <div class="table-container">
+                <table id="dependentTable">
+                    <thead>
+                        <tr>
+                            <th>Dependent Name</th>
+                            <th>Patient Name</th>
+                            <th>Relationship</th>
+                            <th>Age</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Appointments Tab -->
+        <div id="appointments" class="tab-content">
+            <h2>Appointment Management</h2>
+            <form id="appointmentForm" class="form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="appointment_doctor_id">Doctor *</label>
+                        <select id="appointment_doctor_id" required>
+                            <option value="">Select Doctor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointment_patient_id">Patient *</label>
+                        <select id="appointment_patient_id" required>
+                            <option value="">Select Patient</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointment_date">Appointment Date *</label>
+                        <input type="date" id="appointment_date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointment_time">Appointment Time *</label>
+                        <input type="time" id="appointment_time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointment_status">Status *</label>
+                        <select id="appointment_status" required>
+                            <option value="Scheduled">Scheduled</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                            <option value="No-Show">No-Show</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Add Appointment</button>
+            </form>
+            
+            <h3>Existing Appointments</h3>
+            <div class="table-container">
+                <table id="appointmentTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Doctor</th>
+                            <th>Patient</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Prescriptions Tab -->
+        <div id="prescriptions" class="tab-content">
+            <h2>Prescription Management</h2>
+            <form id="prescriptionForm" class="form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="prescription_appointment_id">Appointment *</label>
+                        <select id="prescription_appointment_id" required>
+                            <option value="">Select Appointment</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="medicine">Medicine *</label>
+                        <input type="text" id="medicine" required placeholder="e.g., Ibuprofen">
+                    </div>
+                    <div class="form-group">
+                        <label for="dosage">Dosage *</label>
+                        <input type="text" id="dosage" required placeholder="e.g., 400mg twice daily">
+                    </div>
+                    <div class="form-group">
+                        <label for="cost">Cost *</label>
+                        <input type="number" id="cost" required min="0" step="0.01" placeholder="e.g., 25.50">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Add Prescription</button>
+            </form>
+            
+            <h3>Existing Prescriptions</h3>
+            <div class="table-container">
+                <table id="prescriptionTable">
+                    <thead>
+                        <tr>
+                            <th>Prescription No</th>
+                            <th>Appointment ID</th>
+                            <th>Patient</th>
+                            <th>Medicine</th>
+                            <th>Dosage</th>
+                            <th>Cost</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Advanced Features Tab -->
+        <div id="advanced" class="tab-content">
+            <h2>Advanced Database Features</h2>
+            <p class="info-text">🔧 This section demonstrates SQL functions, procedures, and triggers</p>
+            
+            <!-- Patient Expense Calculator -->
+            <div class="feature-section">
+                <h3>📊 Patient Medical Expenses</h3>
+                <p class="feature-desc">Calculate total medical expenses for a patient using SQL function</p>
+                <div class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expense_patient_id">Select Patient</label>
+                            <select id="expense_patient_id">
+                                <option value="">Select Patient</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <button type="button" class="btn-primary" onclick="calculatePatientExpenses()">Calculate Expenses</button>
+                        </div>
+                    </div>
+                    <div id="expenseResult" class="result-box"></div>
+                </div>
+            </div>
+
+            <!-- Appointment Cost Calculator -->
+            <div class="feature-section">
+                <h3>💊 Appointment Prescription Cost</h3>
+                <p class="feature-desc">Get total prescription cost for an appointment using SQL function</p>
+                <div class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cost_appointment_id">Select Appointment</label>
+                            <select id="cost_appointment_id">
+                                <option value="">Select Appointment</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <button type="button" class="btn-primary" onclick="calculateAppointmentCost()">Calculate Cost</button>
+                        </div>
+                    </div>
+                    <div id="costResult" class="result-box"></div>
+                </div>
+            </div>
+
+            <!-- Doctor Appointment Count -->
+            <div class="feature-section">
+                <h3>👨‍⚕️ Doctor Workload</h3>
+                <p class="feature-desc">Count appointments for a doctor using SQL function</p>
+                <div class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="workload_doctor_id">Select Doctor</label>
+                            <select id="workload_doctor_id">
+                                <option value="">Select Doctor</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <button type="button" class="btn-primary" onclick="getDoctorWorkload()">Get Workload</button>
+                        </div>
+                    </div>
+                    <div id="workloadResult" class="result-box"></div>
+                </div>
+            </div>
+
+            <!-- Update Appointment Status -->
+            <div class="feature-section">
+                <h3>📝 Update Appointment Status</h3>
+                <p class="feature-desc">Change appointment status using SQL stored procedure (with trigger logging)</p>
+                <div class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="status_appointment_id">Select Appointment</label>
+                            <select id="status_appointment_id">
+                                <option value="">Select Appointment</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="new_status">New Status</label>
+                            <select id="new_status">
+                                <option value="Scheduled">Scheduled</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Cancelled">Cancelled</option>
+                                <option value="No-Show">No-Show</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <button type="button" class="btn-primary" onclick="updateAppointmentStatus()">Update Status</button>
+                        </div>
+                    </div>
+                    <div id="statusResult" class="result-box"></div>
+                </div>
+            </div>
+
+            <!-- Transfer Patients -->
+            <div class="feature-section">
+                <h3>🔄 Transfer Patients Between Doctors</h3>
+                <p class="feature-desc">Transfer all scheduled appointments from one doctor to another using SQL stored procedure</p>
+                <div class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="transfer_from_doctor">From Doctor</label>
+                            <select id="transfer_from_doctor">
+                                <option value="">Select Doctor</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="transfer_to_doctor">To Doctor</label>
+                            <select id="transfer_to_doctor">
+                                <option value="">Select Doctor</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <button type="button" class="btn-primary" onclick="transferPatients()">Transfer Patients</button>
+                        </div>
+                    </div>
+                    <div id="transferResult" class="result-box"></div>
+                </div>
+            </div>
+
+            <!-- View Status Change Log -->
+            <div class="feature-section">
+                <h3>📋 Appointment Status History</h3>
+                <p class="feature-desc">View status change history (logged by trigger)</p>
+                <div class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="log_appointment_id">Select Appointment</label>
+                            <select id="log_appointment_id">
+                                <option value="">Select Appointment</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <button type="button" class="btn-primary" onclick="viewStatusLog()">View History</button>
+                        </div>
+                    </div>
+                    <div id="logResult" class="result-box"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
